@@ -25,13 +25,13 @@ Start Time: 11:16PM
 pip install -r requirements.txt
 ```
 
-2. Run `test.ipynb` to test the working of retrieval system (includes chunking, embedding, indexing, retrieval)
-3. Run `run.ipynb` to run the full pipeline (includes chunking, embedding, indexing, retrieval and generation)
-4. To run `run.ipynb` you should have set `OPENAI_API_KEY` in your environment variables or .env file in local directory
+2. Run [test.ipynb](test.ipynb) to test the working of retrieval system (includes chunking, embedding, indexing, retrieval)
+3. Run [run.ipynb](run.ipynb) to run the full pipeline (includes chunking, embedding, indexing, retrieval and generation)
+4. To run [run.ipynb](run.ipynb) you should have set `OPENAI_API_KEY` in your environment variables or .env file in local directory
 
 ### Code Files Overview
 
-#### `EmailParser`
+#### [Parser](Parser.py)
 
 - Parses raw email text into structured fields:
   - subject
@@ -41,22 +41,22 @@ pip install -r requirements.txt
 
 - Assumes consistent email formatting.
 
-#### `Chunker`
+#### [Chunker](Chunker.py)
 
 - Splits each email body into overlapping token-based chunks.
 - Uses a fixed chunk size and overlap to preserve local context.
 - Ensures chunks never mix content from different emails.
 - Attaches metadata to each chunk.
 
-#### `Retriever`
+#### [Retriever](Retriever.py)
 
 - Generates embeddings using a sentence-transformer model.
 - Builds a FAISS vector index for similarity search.
 - Retrieves top-k relevant chunks for a given query.
 
-#### Deduplication Utilities
+#### [Deduplication Utilities](run.ipynb)
 
-- Inside `run.ipynb`
+- Inside  [run.ipynb](run.ipynb)
 - Removes duplicate or near-duplicate chunks caused by overlap.
 - Prevents redundant embeddings and improves retrieval diversity.
 
@@ -76,6 +76,8 @@ pip install -r requirements.txt
 - **Prompt-based hallucination control**
   Generation is constrained to retrieved context, with explicit fallback when information is missing.
 
+- **Single Responsibility Principle**
+   Created seperate classes for different steps (parsing, chunking, retrieval, generation) so that in production we would only need to change the single file if some logic is needed to be updated. For Example if we need to add Persistence, only [Retriever](Retriever.py) is needed to be updated.
 ---
 
 ### Scope of Improvements
