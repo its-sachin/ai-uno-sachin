@@ -1,0 +1,11 @@
+tiktoken
+sentence-transformers
+numpy
+faiss-cpu
+typing-extensions
+langgraph
+python-dotenv
+ipython
+gradio
+langchain
+langchain-openai
